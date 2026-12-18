@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-18
+
+### Changed
+
+- Needs brok 0.32 or newer (`brok` in `shard.json`), which installs context shards: the README shows
+  `brok shard install` instead of the proposal status, and keeps `scripts/use-today.sh` for older brok
+  ([#1](https://github.com/brokspace/brok-pocket/issues/1)).
+- CI runs `brok pocket check` and installs the shard in a scratch workspace with the latest brok release, next to
+  `scripts/check.sh`; a `Shard check` workflow runs brok-shard-check on pull requests.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

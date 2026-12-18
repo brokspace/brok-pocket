@@ -9,8 +9,8 @@ Contexts) plus the `train-pocket` skill. Markdown and shell only: no code runs, 
 contexts/<pocket>/POCKET.md     name (= folder), description, topics, applies_to, budget_tokens; summary body
 contexts/<pocket>/items/*.md    knowledge items
 skills/train-pocket/            user-invoked skill; agents/openai.yaml holds its display name
-scripts/check.sh                what CI runs (no brok needed)
-scripts/use-today.sh            bridge for today's brok
+scripts/check.sh                static checks (no brok needed); CI also runs `brok pocket check`
+scripts/use-today.sh            bridge for brok older than 0.32
 shard.json                      manifest
 ```
 

@@ -14,7 +14,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Static checks of every pocket and skill (the limits proposed for brok and brok-shard-check). No brok needed:
-      # today's brok and brok-shard-check refuse the `contexts` manifest field until context shards land
-      # (brokspace/brok-sdk#68, brokspace/brok#613, brokspace/brok-shard-check#26).
+      - name: Install the latest brok
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP/bin"
+          gh release download --repo brokspace/brok --pattern 'brok-linux-x86_64' --pattern 'brok-linux-x86_64.sha256'
+          echo "$(cat brok-linux-x86_64.sha256)  brok-linux-x86_64" | sha256sum -c
+          mv brok-linux-x86_64 brok && chmod +x brok
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - run: scripts/check.sh
+      - run: brok pocket check .
+      - name: Install the shard in a scratch workspace
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          export BROK_CONFIG_DIR="$work/config" BROK_MODELS_DIR="$work/models" NO_COLOR=1
+          mkdir "$work/ws" && cd "$work/ws" && git init -q
+          brok init --yes --isolated --skip-model --no-agent --no-llm --no-integrations >/dev/null
+          brok shard install "$GITHUB_WORKSPACE" --yes
+          pockets="$(brok shard info brok-pocket --json | jq '.pockets | length')"
+          expected="$(find "$GITHUB_WORKSPACE/contexts" -name POCKET.md | wc -l)"
+          [ "$pockets" -eq "$expected" ] || { echo "::error::brok lists $pockets pockets, expected $expected"; exit 1; }
