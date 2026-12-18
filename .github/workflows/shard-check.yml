@@ -23,7 +23,7 @@ jobs:
         with:
           persist-credentials: false
       # A contexts shard runs no program: the package is the tree itself.
-      - uses: brokspace/brok-shard-check@09d21eeb9ce9825eb31ab98ea67a527ec9ac230b # staging with the pocket validator (#29); update it to a release when one exists
+      - uses: brokspace/brok-shard-check@bd8575d325e5fdf9860e1925580bd99219a73318 # v0.2.0
         id: check
         with:
           path: .
