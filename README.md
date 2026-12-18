@@ -4,8 +4,9 @@ Starter project for **Pocket Contexts**: small, versioned topic contexts (a stac
 ship in a Brokspace shard, install with one command and join the workspace's Context Pack, search and MCP tools.
 It also holds the `train-pocket` skill to create your own.
 
-> Status: proposal. Today's brok (0.30) refuses this `shard.json` because `contexts` is a new manifest field
-> (`brok-sdk` manifests are `deny_unknown_fields`). Until context shards land ([brok#613](https://github.com/brokspace/brok/issues/613)), use `scripts/use-today.sh`.
+Needs brok 0.32 or newer, which installs context shards into one workspace (`brok shard install`), checks pockets
+(`brok pocket check`) and reads them into Context Packs and search. See brok's
+[Pocket Context guide](https://github.com/brokspace/brok/blob/main/docs/pocket-context.md).
 
 ## Why
 
@@ -41,8 +42,8 @@ shard.json                      context shard manifest (skills + contexts)
 contexts/<pocket>/POCKET.md     name, description, topics, applies_to, budget_tokens; summary body
 contexts/<pocket>/items/*.md    knowledge items
 skills/train-pocket/            user-invoked skill: curate a pocket from a workspace
-scripts/check.sh                static checks (limits proposed for brok and brok-shard-check)
-scripts/use-today.sh            bridge for today's brok: copy a pocket into .brokspace-memory/
+scripts/check.sh                static checks of the limits (no brok needed)
+scripts/use-today.sh            for brok older than 0.32: copy a pocket into .brokspace-memory/
 LICENSE                         MIT
 ```
 
@@ -52,19 +53,21 @@ Included pockets (dev environment): `fde`, `frontend-web`, `backend-services`, `
 ## Use
 
 ```sh
-scripts/check.sh                                  # validate every pocket and skill
-scripts/use-today.sh add backend-services ~/code/orders-api
-cd ~/code/orders-api && brok pack "add an endpoint to cancel an order"
-scripts/use-today.sh remove backend-services ~/code/orders-api
-
-# once context shards land (brokspace/brok#613):
-brok shard install ./brok-pocket                  # or: brok shard install brokspace/brok-pocket@0.1.0
+cd ~/code/orders-api
+brok shard install https://github.com/brokspace/brok-pocket
+brok shard info brok-pocket                       # which pockets apply to this workspace, and why
+brok pack "add an endpoint to cancel an order"    # matching items land in "Pocket contexts"
 ```
 
-Create your own: run `/train-pocket <topic>` in your coding agent (after `brok skill export`) or
-`brok skill run train-pocket`, then `scripts/check.sh`.
+A pocket is active when its `applies_to` matches the workspace; `pack.pockets.disabled` in `brok.yml` turns one off.
 
-## Limits (checked)
+With brok older than 0.32, `scripts/use-today.sh add <pocket> <workspace>` copies a pocket's items into the
+workspace's shared memories instead (`remove` takes them out again).
+
+Create your own: run `/train-pocket <topic>` in your coding agent (after `brok skill export`) or
+`brok skill run train-pocket`, then `brok pocket check` and `scripts/check.sh`.
+
+## Limits (checked by `brok pocket check` and `scripts/check.sh`)
 
 | What | Limit |
 |---|---|

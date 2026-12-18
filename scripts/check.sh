@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Static checks for a context shard: the limits proposed for brok and brok-shard-check
-# (brokspace/brok#613, brokspace/brok-shard-check#26). No brok needed.
+# Static checks for a context shard: the limits brok (`brok pocket check`) and brok-shard-check enforce, plus
+# this repository's own rules (no em-dashes, skill layout). No brok needed.
 set -euo pipefail
 root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
 errors=0
