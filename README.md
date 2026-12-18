@@ -41,6 +41,7 @@ Brokspace Hub (catalog, trust)                 workspace
 shard.json                      context shard manifest (skills + contexts)
 contexts/<pocket>/POCKET.md     name, description, topics, applies_to, budget_tokens; summary body
 contexts/<pocket>/items/*.md    knowledge items
+contexts/<pocket>/pocket.json   compiled by `brok pocket build`: rebuild and commit it after a change
 skills/train-pocket/            user-invoked skill: curate a pocket from a workspace
 scripts/check.sh                static checks of the limits (no brok needed)
 scripts/use-today.sh            for brok older than 0.32: copy a pocket into .brokspace-memory/
@@ -65,7 +66,7 @@ With brok older than 0.32, `scripts/use-today.sh add <pocket> <workspace>` copie
 workspace's shared memories instead (`remove` takes them out again).
 
 Create your own: run `/train-pocket <topic>` in your coding agent (after `brok skill export`) or
-`brok skill run train-pocket`, then `brok pocket check` and `scripts/check.sh`.
+`brok skill run train-pocket`, then `brok pocket build` and `scripts/check.sh`.
 
 ## Limits (checked by `brok pocket check` and `scripts/check.sh`)
 

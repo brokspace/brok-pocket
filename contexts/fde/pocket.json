@@ -1,0 +1,112 @@
+{
+  "applies_to": {
+    "files": [],
+    "languages": [],
+    "paths": []
+  },
+  "budget_tokens": 800,
+  "compiler": "brok-pocket/1",
+  "description": "Forward Deployed Engineering in a client environment: discovery, evidence, boundaries and handoff.",
+  "items": [
+    {
+      "body": "Write findings as `member:path:line` or a command and its output; what cannot be shown is listed as unknown. The\noutput is a draft for a person to check, never a claim of completeness or security.",
+      "id": "evidence",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention"
+      ],
+      "terms": {
+        "about": 1,
+        "cannot": 1,
+        "check": 1,
+        "cites": 1,
+        "claim": 2,
+        "client": 1,
+        "command": 1,
+        "completeness": 1,
+        "convention": 1,
+        "draft": 1,
+        "every": 1,
+        "evidence": 1,
+        "findings": 1,
+        "its": 1,
+        "line": 1,
+        "listed": 1,
+        "member": 1,
+        "never": 1,
+        "output": 2,
+        "path": 1,
+        "person": 1,
+        "security": 1,
+        "shown": 1,
+        "system": 1,
+        "unknown": 1,
+        "what": 1,
+        "write": 1
+      },
+      "title": "Every claim about a client system cites evidence",
+      "tokens": 82
+    },
+    {
+      "body": "Client code lives in an isolated workspace (`brok isolate`), so global memories and other clients' knowledge never\nreach it, and nothing from it reaches yours.",
+      "id": "isolation",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "constraint",
+        "security"
+      ],
+      "terms": {
+        "brok": 1,
+        "client": 2,
+        "clients": 1,
+        "code": 1,
+        "constraint": 1,
+        "global": 1,
+        "isolate": 1,
+        "isolated": 2,
+        "knowledge": 1,
+        "lives": 1,
+        "memories": 1,
+        "never": 1,
+        "nothing": 1,
+        "one": 1,
+        "other": 1,
+        "per": 1,
+        "reach": 1,
+        "reaches": 1,
+        "security": 1,
+        "so": 1,
+        "workspace": 2,
+        "yours": 1
+      },
+      "title": "One isolated workspace per client",
+      "tokens": 65
+    }
+  ],
+  "links": [],
+  "name": "fde",
+  "schema": 1,
+  "source_digest": "tree-v1:sha256:ec4ec8e1a5b64652f16e6d033719fac7d941d36edf8fcd94defe46752b52bb80",
+  "stats": {
+    "items": 2,
+    "source_bytes": 834,
+    "tokens": 147
+  },
+  "summary": "Use when working inside a client's repositories and systems. Pairs with the brok-fde skill shard.",
+  "topics": [
+    "fde",
+    "client",
+    "discovery",
+    "handoff"
+  ]
+}

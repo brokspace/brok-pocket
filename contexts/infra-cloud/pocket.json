@@ -1,0 +1,186 @@
+{
+  "applies_to": {
+    "files": [
+      "Dockerfile",
+      "docker-compose.yml",
+      "compose.yaml",
+      "main.tf",
+      "Chart.yaml",
+      "kustomization.yaml",
+      "serverless.yml"
+    ],
+    "languages": [],
+    "paths": []
+  },
+  "budget_tokens": 1000,
+  "compiler": "brok-pocket/1",
+  "description": "Infrastructure as code, containers and cloud runtime defaults that keep environments reproducible and cheap.",
+  "items": [
+    {
+      "body": "Multi-stage builds, base images pinned by digest from the approved registry, a non-root user, no secrets in layers\n(build secrets or runtime injection), health checks and resource requests/limits set.",
+      "id": "containers",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention",
+        "containers",
+        "security"
+      ],
+      "terms": {
+        "approved": 1,
+        "base": 1,
+        "build": 1,
+        "builds": 1,
+        "checks": 1,
+        "container": 1,
+        "containers": 1,
+        "convention": 1,
+        "digest": 1,
+        "health": 1,
+        "images": 2,
+        "injection": 1,
+        "layers": 1,
+        "limits": 1,
+        "multi": 1,
+        "no": 1,
+        "non": 2,
+        "pinned": 2,
+        "registry": 1,
+        "requests": 1,
+        "resource": 1,
+        "root": 2,
+        "runtime": 1,
+        "secrets": 2,
+        "security": 1,
+        "set": 1,
+        "small": 1,
+        "stage": 1,
+        "user": 1
+      },
+      "title": "Small, pinned, non-root container images",
+      "tokens": 81
+    },
+    {
+      "body": "Run-to-completion tasks (no idle services) on ARM64 and spot or Fargate Spot cut compute 20 to 70 percent; make\nthem retryable (inputs and outputs in object storage). Watch NAT gateway and log retention: hidden fixed costs.",
+      "id": "cost",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "discovery",
+        "cost"
+      ],
+      "terms": {
+        "20": 1,
+        "70": 1,
+        "agent": 1,
+        "arm": 1,
+        "arm64": 1,
+        "batch": 1,
+        "capacity": 1,
+        "completion": 2,
+        "compute": 1,
+        "cost": 1,
+        "costs": 1,
+        "cut": 1,
+        "discovery": 1,
+        "fargate": 1,
+        "fixed": 1,
+        "gateway": 1,
+        "hidden": 1,
+        "idle": 1,
+        "inputs": 1,
+        "jobs": 1,
+        "log": 1,
+        "make": 1,
+        "nat": 1,
+        "no": 1,
+        "object": 1,
+        "outputs": 1,
+        "percent": 1,
+        "retention": 1,
+        "retryable": 1,
+        "run": 2,
+        "services": 1,
+        "spot": 3,
+        "storage": 1,
+        "tasks": 1,
+        "them": 1,
+        "watch": 1
+      },
+      "title": "Batch and agent jobs run to completion on ARM and spot capacity",
+      "tokens": 96
+    },
+    {
+      "body": "No console changes outside break-glass; drift is reported by plan in CI. State is remote, locked and encrypted.\nWhy: reproducible environments and an audit trail for every change.",
+      "id": "iac-only",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "constraint",
+        "infra"
+      ],
+      "terms": {
+        "audit": 1,
+        "break": 1,
+        "change": 1,
+        "changes": 1,
+        "ci": 1,
+        "cloud": 1,
+        "code": 1,
+        "console": 1,
+        "constraint": 1,
+        "declared": 1,
+        "drift": 1,
+        "encrypted": 1,
+        "environments": 1,
+        "every": 2,
+        "glass": 1,
+        "infra": 1,
+        "locked": 1,
+        "no": 1,
+        "outside": 1,
+        "plan": 1,
+        "remote": 1,
+        "reported": 1,
+        "reproducible": 1,
+        "resource": 1,
+        "reviewed": 1,
+        "state": 1,
+        "trail": 1,
+        "why": 1
+      },
+      "title": "Every cloud resource is declared as code and reviewed",
+      "tokens": 78
+    }
+  ],
+  "links": [],
+  "name": "infra-cloud",
+  "schema": 1,
+  "source_digest": "tree-v1:sha256:1e7ae8d9a69fc187e5a524002426bd6455152de3b13df3012407ed0f36ad7fc8",
+  "stats": {
+    "items": 3,
+    "source_bytes": 1395,
+    "tokens": 255
+  },
+  "summary": "Use when changing Dockerfiles, Terraform, Kubernetes manifests, CI deploy steps or cloud resources.",
+  "topics": [
+    "infra",
+    "cloud",
+    "terraform",
+    "kubernetes",
+    "containers",
+    "aws"
+  ]
+}
