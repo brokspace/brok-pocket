@@ -1,0 +1,177 @@
+{
+  "applies_to": {
+    "files": [
+      "dbt_project.yml",
+      "airflow.cfg",
+      "schema.sql",
+      "flyway.conf",
+      "liquibase.properties"
+    ],
+    "languages": [
+      "Python",
+      "Java",
+      "Kotlin",
+      "Go"
+    ],
+    "paths": []
+  },
+  "budget_tokens": 1000,
+  "compiler": "brok-pocket/1",
+  "description": "Data pipelines and schemas: contracts, idempotent loads, migrations and data quality checks.",
+  "items": [
+    {
+      "body": "A consumed dataset declares owner, schema, freshness and checks (not null, unique keys, accepted values, row count\nbounds) that run in the pipeline and block publication on failure.",
+      "id": "data-contracts",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention",
+        "quality"
+      ],
+      "terms": {
+        "accepted": 1,
+        "block": 1,
+        "bounds": 1,
+        "checks": 2,
+        "consumed": 1,
+        "contract": 1,
+        "convention": 1,
+        "count": 1,
+        "dataset": 1,
+        "datasets": 1,
+        "declares": 1,
+        "failure": 1,
+        "freshness": 1,
+        "have": 1,
+        "keys": 1,
+        "not": 1,
+        "null": 1,
+        "owner": 1,
+        "pipeline": 1,
+        "publication": 1,
+        "quality": 2,
+        "row": 1,
+        "run": 1,
+        "schema": 1,
+        "shared": 1,
+        "unique": 1,
+        "values": 1
+      },
+      "title": "Shared datasets have a contract and quality checks",
+      "tokens": 78
+    },
+    {
+      "body": "Add the new column or table first, backfill and switch readers and writers, remove the old one in a later release.\nNever rename or drop in the same deploy that changes the code. Why: zero-downtime and rollback.",
+      "id": "expand-contract",
+      "kind": "decision",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention",
+        "schema"
+      ],
+      "terms": {
+        "add": 1,
+        "backfill": 1,
+        "changes": 2,
+        "code": 1,
+        "column": 1,
+        "contract": 1,
+        "convention": 1,
+        "deploy": 1,
+        "downtime": 1,
+        "drop": 1,
+        "expand": 1,
+        "first": 1,
+        "follow": 1,
+        "later": 1,
+        "migrate": 1,
+        "never": 1,
+        "new": 1,
+        "old": 1,
+        "one": 1,
+        "readers": 1,
+        "release": 1,
+        "remove": 1,
+        "rename": 1,
+        "rollback": 1,
+        "same": 1,
+        "schema": 2,
+        "switch": 1,
+        "table": 1,
+        "why": 1,
+        "writers": 1,
+        "zero": 1
+      },
+      "title": "Schema changes follow expand, migrate, contract",
+      "tokens": 87
+    },
+    {
+      "body": "A step can be re-run for one partition and produces the same result (merge or overwrite the partition, never append\nblindly). Why: backfills and retries are routine.",
+      "id": "idempotent-loads",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "constraint",
+        "pipelines"
+      ],
+      "terms": {
+        "append": 1,
+        "backfills": 1,
+        "blindly": 1,
+        "can": 1,
+        "constraint": 1,
+        "date": 1,
+        "idempotent": 1,
+        "merge": 1,
+        "never": 1,
+        "one": 1,
+        "overwrite": 1,
+        "partition": 2,
+        "partitioned": 1,
+        "pipeline": 1,
+        "pipelines": 1,
+        "produces": 1,
+        "re": 1,
+        "result": 1,
+        "retries": 1,
+        "routine": 1,
+        "run": 1,
+        "same": 1,
+        "step": 1,
+        "steps": 1,
+        "why": 1
+      },
+      "title": "Pipeline steps are idempotent and partitioned by date",
+      "tokens": 74
+    }
+  ],
+  "links": [],
+  "name": "data-engineering",
+  "schema": 1,
+  "source_digest": "tree-v1:sha256:00f06468c2545c2c5c07070735931db6765bc174b4154d4da88390fb27c867c8",
+  "stats": {
+    "items": 3,
+    "source_bytes": 1320,
+    "tokens": 239
+  },
+  "summary": "Use when changing a schema, a migration, a pipeline step or a dataset other teams consume.",
+  "topics": [
+    "data",
+    "pipelines",
+    "sql",
+    "schema",
+    "quality"
+  ]
+}

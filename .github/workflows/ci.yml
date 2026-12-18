@@ -25,6 +25,8 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - run: scripts/check.sh
       - run: brok pocket check .
+      - name: The shipped pocket.json files match their sources
+        run: brok pocket build . && git diff --exit-code -- contexts
       - name: Install the shard in a scratch workspace
         run: |
           set -euo pipefail

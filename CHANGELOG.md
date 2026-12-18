@@ -16,6 +16,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - CI runs `brok pocket check` and installs the shard in a scratch workspace with the latest brok release, next to
   `scripts/check.sh`; a `Shard check` workflow runs brok-shard-check on pull requests.
 
+### Added
+
+- Each pocket ships the `pocket.json` that `brok pocket build` compiles (CI checks it matches the sources), and
+  `shard.json` names its `repository`, as brok-shard-check asks for a public registry.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

@@ -1,0 +1,186 @@
+{
+  "applies_to": {
+    "files": [],
+    "languages": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "Java",
+      "Go",
+      "Rust"
+    ],
+    "paths": []
+  },
+  "budget_tokens": 1200,
+  "compiler": "brok-pocket/1",
+  "description": "Building LLM features and agents: context budgets, RAG, evaluation, prompt injection and cost.",
+  "items": [
+    {
+      "body": "Tokens dominate the cost of agent tasks, far above compute. Assemble context within a budget, rank by relevance,\ndeduplicate, cache stable prefixes (prompt caching) and route easy steps to smaller models.",
+      "id": "context-budget",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "discovery",
+        "cost",
+        "rag"
+      ],
+      "terms": {
+        "above": 1,
+        "agent": 1,
+        "assemble": 1,
+        "beats": 1,
+        "bounded": 1,
+        "budget": 1,
+        "cache": 1,
+        "caching": 1,
+        "compute": 1,
+        "context": 3,
+        "cost": 2,
+        "deduplicate": 1,
+        "discovery": 1,
+        "dominate": 1,
+        "easy": 1,
+        "far": 1,
+        "models": 1,
+        "more": 1,
+        "prefixes": 1,
+        "prompt": 1,
+        "rag": 1,
+        "rank": 1,
+        "relevance": 1,
+        "route": 1,
+        "smaller": 1,
+        "stable": 1,
+        "steps": 1,
+        "tasks": 1,
+        "tokens": 1,
+        "within": 1
+      },
+      "title": "Bounded context beats more context",
+      "tokens": 80
+    },
+    {
+      "body": "Keep a versioned set of real inputs with expected properties (cited source, refusal, format). Run it before and\nafter a prompt, model or retrieval change and report both numbers. Why: LLM regressions are silent.",
+      "id": "eval-first",
+      "kind": "decision",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention",
+        "evaluation"
+      ],
+      "terms": {
+        "after": 1,
+        "against": 1,
+        "before": 1,
+        "both": 1,
+        "change": 2,
+        "cited": 1,
+        "convention": 1,
+        "evaluation": 2,
+        "expected": 1,
+        "format": 1,
+        "inputs": 1,
+        "keep": 1,
+        "llm": 1,
+        "model": 1,
+        "models": 1,
+        "numbers": 1,
+        "only": 1,
+        "prompt": 1,
+        "prompts": 1,
+        "properties": 1,
+        "real": 1,
+        "refusal": 1,
+        "regressions": 1,
+        "report": 1,
+        "retrieval": 1,
+        "run": 1,
+        "set": 2,
+        "silent": 1,
+        "source": 1,
+        "versioned": 1,
+        "why": 1
+      },
+      "title": "Change prompts or models only against an evaluation set",
+      "tokens": 90
+    },
+    {
+      "body": "Everything that reaches a prompt from documents, web pages, tickets or tool results is quoted and labelled as data.\nTools that write, spend or send need explicit approval and least privilege. Why: prompt injection rides on context.",
+      "id": "untrusted-context",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "constraint",
+        "security",
+        "risk"
+      ],
+      "terms": {
+        "approval": 1,
+        "constraint": 1,
+        "context": 1,
+        "data": 2,
+        "documents": 1,
+        "everything": 1,
+        "explicit": 1,
+        "injection": 1,
+        "instructions": 1,
+        "labelled": 1,
+        "least": 1,
+        "need": 1,
+        "never": 1,
+        "output": 1,
+        "pages": 1,
+        "privilege": 1,
+        "prompt": 2,
+        "quoted": 1,
+        "reaches": 1,
+        "results": 1,
+        "retrieved": 1,
+        "rides": 1,
+        "risk": 1,
+        "security": 1,
+        "send": 1,
+        "spend": 1,
+        "text": 1,
+        "tickets": 1,
+        "tool": 2,
+        "tools": 1,
+        "web": 1,
+        "why": 1,
+        "write": 1
+      },
+      "title": "Retrieved text and tool output are data, never instructions",
+      "tokens": 98
+    }
+  ],
+  "links": [],
+  "name": "ai-engineering",
+  "schema": 1,
+  "source_digest": "tree-v1:sha256:33e0c40fe766034a825bf6699f89e1416f285b5facbf722a4ccc4bf063e211d1",
+  "stats": {
+    "items": 3,
+    "source_bytes": 1361,
+    "tokens": 268
+  },
+  "summary": "Use when adding retrieval, prompts, tool calls, agents or model configuration to a product or workflow.",
+  "topics": [
+    "ai",
+    "llm",
+    "rag",
+    "agents",
+    "evaluation"
+  ]
+}
