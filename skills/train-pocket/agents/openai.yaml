@@ -1,0 +1,3 @@
+interface:
+  display_name: "Train Pocket Context"
+  short_description: "Curate a small, reusable topic context from this workspace"

@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Static checks of every pocket and skill (the limits proposed for brok and brok-shard-check). No brok needed:
+      # today's brok and brok-shard-check refuse the `contexts` manifest field until context shards land
+      # (brokspace/brok-sdk#68, brokspace/brok#613, brokspace/brok-shard-check#26).
+      - run: scripts/check.sh

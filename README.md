@@ -1,0 +1,83 @@
+# brok-pocket
+
+Starter project for **Pocket Contexts**: small, versioned topic contexts (a stack, a domain, a team practice) that
+ship in a Brokspace shard, install with one command and join the workspace's Context Pack, search and MCP tools.
+It also holds the `train-pocket` skill to create your own.
+
+> Status: proposal. Today's brok (0.30) refuses this `shard.json` because `contexts` is a new manifest field
+> (`brok-sdk` manifests are `deny_unknown_fields`). Until context shards land ([brok#613](https://github.com/brokspace/brok/issues/613)), use `scripts/use-today.sh`.
+
+## Why
+
+A Context Pack (`brok pack`, `brok_pack`) already gathers code, decisions, conventions, risks and recent commits for
+one task, from this workspace only. Stack-level knowledge (how we build REST APIs, data pipelines, LLM features)
+has to be copied into every repository or kept as global memories that wrongly read as the user's own word.
+A Pocket Context makes that knowledge installable, versioned, shareable on the Brokspace Hub (type Pocket Context, coming soon), bounded in size and clearly
+marked as third-party in every pack.
+
+## How it fits Brokspace
+
+```text
+Brokspace Hub (catalog, trust)                 workspace
+  context shard  --brok shard install-->  .brokspace/shards/<shard>/contexts/<pocket>/{POCKET.md,items/*.md}
+                                                   |
+                       applies_to matches? --------+ (languages and files, fixed rules, no model)
+                                                   v
+  brok pack / brok_pack:  Decisions | Risks | Conventions | Code | Recent changes | Pocket contexts (<= 25%)
+  brok search / brok memory search / MCP:  hits marked  pocket <shard>/<pocket>@<version>
+```
+
+- **Same format as memories**: items are Markdown with `title`, `kind` (`note`, `decision`, `fact`), `tags`
+  (`constraint`, `convention`, `discovery`, `risk`, topics). See brok `docs/memory.md` and ADR 0027.
+- **Never the user's word**: standing `suggestion` (or a new `installed` standing), cannot supersede anything outside
+  its pocket, read only, quoted as data in packs, secrets masked.
+- **Zero-config**: active when installed and `applies_to` matches; `brok.yml` can only turn a pocket off.
+- **No permissions**: a contexts-only shard runs no process.
+
+## Layout
+
+```text
+shard.json                      context shard manifest (skills + contexts)
+contexts/<pocket>/POCKET.md     name, description, topics, applies_to, budget_tokens; summary body
+contexts/<pocket>/items/*.md    knowledge items
+skills/train-pocket/            user-invoked skill: curate a pocket from a workspace
+scripts/check.sh                static checks (limits proposed for brok and brok-shard-check)
+scripts/use-today.sh            bridge for today's brok: copy a pocket into .brokspace-memory/
+LICENSE                         MIT
+```
+
+Included pockets (dev environment): `fde`, `frontend-web`, `backend-services`, `ai-engineering`, `infra-cloud`,
+`data-engineering`, `design-system`.
+
+## Use
+
+```sh
+scripts/check.sh                                  # validate every pocket and skill
+scripts/use-today.sh add backend-services ~/code/orders-api
+cd ~/code/orders-api && brok pack "add an endpoint to cancel an order"
+scripts/use-today.sh remove backend-services ~/code/orders-api
+
+# once context shards land (brokspace/brok#613):
+brok shard install ./brok-pocket                  # or: brok shard install brokspace/brok-pocket@0.1.0
+```
+
+Create your own: run `/train-pocket <topic>` in your coding agent (after `brok skill export`) or
+`brok skill run train-pocket`, then `scripts/check.sh`.
+
+## Limits (checked)
+
+| What | Limit |
+|---|---|
+| POCKET.md | 4 KiB |
+| item | 8 KiB, kind `note`/`decision`/`fact`, no `brok_` keys |
+| pocket | 64 KiB, 50 items, items within `budget_tokens` (default 1200, tokens = chars / 3) |
+| content | no secret-like strings, no links that leave the pocket, no em-dashes |
+
+## Roadmap
+
+Tracked in the epic [brokspace/brok#612](https://github.com/brokspace/brok/issues/612) (Pocket Context and context
+engine). The architecture is in brok's [`docs/architecture/`](https://github.com/brokspace/brok/tree/staging/docs/architecture).
+
+## License
+
+[MIT](LICENSE), like every Brokspace repository.

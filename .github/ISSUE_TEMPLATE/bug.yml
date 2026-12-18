@@ -1,0 +1,25 @@
+name: Bug
+description: A pocket or skill misleads, breaks its own rules or does not install.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste private code, names or secrets here. Describe the pocket item or skill step.
+  - type: input
+    id: skill
+    attributes:
+      label: Pocket or skill, brok version and coding agent
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
