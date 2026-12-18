@@ -3,9 +3,16 @@
   "name": "brok-pocket",
   "version": "0.1.1",
   "description": "Pocket Contexts for dev environments (FDE, frontend, backend, AI, infra, data, design) and the train-pocket skill",
-  "authors": ["Brokspace contributors"],
+  "authors": [
+    "Brokspace contributors"
+  ],
   "license": "MIT",
+  "repository": "https://github.com/brokspace/brok-pocket",
   "brok": ">=0.32.0, <1.0.0",
-  "skills": ["skills"],
-  "contexts": ["contexts"]
+  "skills": [
+    "skills"
+  ],
+  "contexts": [
+    "contexts"
+  ]
 }

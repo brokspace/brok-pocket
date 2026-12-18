@@ -1,0 +1,190 @@
+{
+  "applies_to": {
+    "files": [
+      "package.json",
+      "vite.config.ts",
+      "next.config.js",
+      "next.config.mjs",
+      "angular.json",
+      "tsconfig.json"
+    ],
+    "languages": [
+      "TypeScript",
+      "JavaScript"
+    ],
+    "paths": []
+  },
+  "budget_tokens": 1000,
+  "compiler": "brok-pocket/1",
+  "description": "Practices for web frontends: state, data fetching, accessibility, performance budgets and testing.",
+  "items": [
+    {
+      "body": "Interactive elements are native controls or have a role, a name and keyboard support; visible focus; contrast 4.5:1\nfor text. Tests query by role and label (Testing Library), which also checks names exist.",
+      "id": "accessibility",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "constraint",
+        "accessibility"
+      ],
+      "terms": {
+        "aa": 1,
+        "accessibility": 2,
+        "also": 1,
+        "checks": 1,
+        "constraint": 1,
+        "contrast": 1,
+        "controls": 1,
+        "done": 1,
+        "elements": 1,
+        "exist": 1,
+        "focus": 1,
+        "have": 1,
+        "interactive": 1,
+        "keyboard": 1,
+        "label": 1,
+        "library": 1,
+        "name": 1,
+        "names": 1,
+        "native": 1,
+        "part": 1,
+        "query": 1,
+        "role": 2,
+        "support": 1,
+        "testing": 1,
+        "tests": 1,
+        "text": 1,
+        "visible": 1,
+        "wcag": 1,
+        "which": 1
+      },
+      "title": "Accessibility is part of done (WCAG 2.2 AA)",
+      "tokens": 84
+    },
+    {
+      "body": "Targets at the 75th percentile: LCP under 2.5 s, INP under 200 ms, CLS under 0.1. Split routes, lazy load below the\nfold, set image sizes. A change that grows the main bundle says by how much in the PR.",
+      "id": "performance-budget",
+      "kind": "fact",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention",
+        "performance"
+      ],
+      "terms": {
+        "200": 1,
+        "75th": 1,
+        "below": 1,
+        "budget": 1,
+        "bundle": 1,
+        "change": 1,
+        "cls": 1,
+        "convention": 1,
+        "core": 1,
+        "fold": 1,
+        "grows": 1,
+        "how": 1,
+        "image": 1,
+        "inp": 1,
+        "lazy": 1,
+        "lcp": 1,
+        "load": 1,
+        "main": 1,
+        "ms": 1,
+        "much": 1,
+        "per": 1,
+        "percentile": 1,
+        "performance": 1,
+        "pr": 1,
+        "route": 1,
+        "routes": 1,
+        "says": 1,
+        "set": 1,
+        "sizes": 1,
+        "split": 1,
+        "targets": 1,
+        "under": 3,
+        "vitals": 1,
+        "web": 1
+      },
+      "title": "Core Web Vitals budget per route",
+      "tokens": 79
+    },
+    {
+      "body": "Data from APIs goes through a query cache (TanStack Query, SWR, Angular resource) with explicit keys and\ninvalidation. Global stores hold UI state only. Why: one source of truth for loading, errors and refetching.",
+      "id": "server-state",
+      "kind": "decision",
+      "relates_to": {
+        "items": [],
+        "paths": [],
+        "symbols": []
+      },
+      "tags": [
+        "convention",
+        "frontend"
+      ],
+      "terms": {
+        "angular": 1,
+        "ap": 1,
+        "apis": 1,
+        "cache": 2,
+        "convention": 1,
+        "data": 1,
+        "errors": 1,
+        "explicit": 1,
+        "frontend": 1,
+        "global": 2,
+        "goes": 1,
+        "hold": 1,
+        "invalidation": 1,
+        "keys": 1,
+        "lives": 1,
+        "loading": 1,
+        "not": 1,
+        "one": 1,
+        "only": 1,
+        "query": 3,
+        "refetching": 1,
+        "resource": 1,
+        "server": 1,
+        "source": 1,
+        "stack": 1,
+        "state": 2,
+        "stores": 2,
+        "swr": 1,
+        "tan": 1,
+        "tanstack": 1,
+        "through": 1,
+        "truth": 1,
+        "ui": 1,
+        "why": 1
+      },
+      "title": "Server state lives in a query cache, not in global stores",
+      "tokens": 91
+    }
+  ],
+  "links": [],
+  "name": "frontend-web",
+  "schema": 1,
+  "source_digest": "tree-v1:sha256:64a63399c0adf80db9af667ed489db4cae371c5ea1ebdb6bdc465fecc8734818",
+  "stats": {
+    "items": 3,
+    "source_bytes": 1403,
+    "tokens": 254
+  },
+  "summary": "Use when building or changing UI components, pages, client data fetching or frontend tests.",
+  "topics": [
+    "frontend",
+    "web",
+    "react",
+    "accessibility",
+    "performance"
+  ]
+}
