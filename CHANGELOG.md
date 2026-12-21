@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- README: the Hub's Pocket Context type is live, and the creation tutorial is linked (#9).
 - CI pins brokspace/brok-shard-check to its first release, v0.2.0 (`bd8575d`), instead of a staging commit (brokspace/brok-shard-check#16).
 
 ## [0.1.1] - 2026-12-18
