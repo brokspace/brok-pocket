@@ -13,7 +13,7 @@ Needs brok 0.32 or newer, which installs context shards into one workspace (`bro
 A Context Pack (`brok pack`, `brok_pack`) already gathers code, decisions, conventions, risks and recent commits for
 one task, from this workspace only. Stack-level knowledge (how we build REST APIs, data pipelines, LLM features)
 has to be copied into every repository or kept as global memories that wrongly read as the user's own word.
-A Pocket Context makes that knowledge installable, versioned, shareable on the Brokspace Hub (type Pocket Context, coming soon), bounded in size and clearly
+A Pocket Context makes that knowledge installable, versioned, shareable on the Brokspace Hub (type Pocket Context, `brok shard search --type context`), bounded in size and clearly
 marked as third-party in every pack.
 
 ## How it fits Brokspace
@@ -65,7 +65,7 @@ A pocket is active when its `applies_to` matches the workspace; `pack.pockets.di
 With brok older than 0.32, `scripts/use-today.sh add <pocket> <workspace>` copies a pocket's items into the
 workspace's shared memories instead (`remove` takes them out again).
 
-Create your own: run `/train-pocket <topic>` in your coding agent (after `brok skill export`) or
+Create your own: follow the [tutorial](https://brokspace.org/docs/pocket-context-tutorial), or run `/train-pocket <topic>` in your coding agent (after `brok skill export`) or
 `brok skill run train-pocket`, then `brok pocket build` and `scripts/check.sh`.
 
 ## Limits (checked by `brok pocket check` and `scripts/check.sh`)
