@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- `shards/brok-pocket-engineering`: a second context shard with 7 official Pocket Contexts, original MIT writing with
+  cited sources: secure-coding, threat-modeling, supply-chain-security, code-review, security-review, api-design and
+  system-design (brokspace/hub#215). CI checks and builds every shard under `shards/`.
+
 ### Changed
 
 - README: the Hub's Pocket Context type is live, and the creation tutorial is linked (#9).
