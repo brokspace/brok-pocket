@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/brokspace/brok-sdk/main/shard.schema.json",
+  "name": "brok-pocket-engineering",
+  "version": "0.1.0",
+  "description": "Official Pocket Contexts for secure coding, threat modeling, supply chain security, code review, security review, API design and system design",
+  "authors": [
+    "Brokspace contributors"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/brokspace/brok-pocket",
+  "brok": ">=0.32.0, <1.0.0",
+  "contexts": [
+    "contexts"
+  ]
+}

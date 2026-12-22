@@ -43,7 +43,7 @@ done
 
 LC_ALL=C grep -rEIn "$secret" "$root/contexts" && fail "something that looks like a secret (lines above)"
 grep -rEn '\]\((\.\./|/)' "$root/contexts" && fail "links that leave the pocket (lines above)"
-grep -rn "$(printf '\342\200\224')" "$root/contexts" "$root/skills" && fail "em-dash in prose (lines above)"
+grep -rsn "$(printf '\342\200\224')" "$root/contexts" "$root/skills" && fail "em-dash in prose (lines above)"
 
 for dir in "$root"/skills/*/; do
   [ -d "$dir" ] || continue
