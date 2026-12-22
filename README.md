@@ -51,6 +51,10 @@ LICENSE                         MIT
 Included pockets (dev environment): `fde`, `frontend-web`, `backend-services`, `ai-engineering`, `infra-cloud`,
 `data-engineering`, `design-system`.
 
+Security, review and design pockets (`secure-coding`, `threat-modeling`, `supply-chain-security`, `code-review`,
+`security-review`, `api-design`, `system-design`) live in their own shard,
+[brok-pocket-engineering](https://github.com/brokspace/brok-pocket-engineering), because a shard takes at most 10 pockets.
+
 ## Use
 
 ```sh

@@ -27,15 +27,6 @@ jobs:
       - run: brok pocket check .
       - name: The shipped pocket.json files match their sources
         run: brok pocket build . && git diff --exit-code -- contexts
-      # shards/<name>/ holds further context shards (a shard takes at most 10 pockets).
-      - name: Check the shards under shards/
-        run: |
-          set -euo pipefail
-          for shard in shards/*/; do
-            scripts/check.sh "$PWD/$shard"
-            brok pocket check "$shard"
-            brok pocket build "$shard" && git diff --exit-code -- "$shard"
-          done
       - name: Install the shard in a scratch workspace
         run: |
           set -euo pipefail
